@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03091b">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>送你一棵圣诞树 🎄</title>
+<meta name="description" content="树下还有一封信，留给最喜欢的你。">
+<meta property="og:title" content="送你一棵圣诞树 🎄">
+<meta property="og:description" content="树下还有一封信，留给最喜欢的你。">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#091c38;color:#193555;height:100%;overflow:hidden}
+body,button{font-family:KaiTi,STKaiti,"Kaiti SC","Songti SC","Noto Serif CJK SC",serif}
+button{cursor:pointer;color:inherit;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:2px dashed #ac4139;outline-offset:3px}
+main,.veil,canvas{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+main{height:100dvh}
+main{background:radial-gradient(ellipse at 50% 55%,#0a2441,#060f28 55%,#020617 90%);color:#fff0cd}
+#tree{touch-action:pan-y;cursor:pointer}
+.letterDust{pointer-events:none}
+.title{position:absolute;left:50%;top:8.5%;transform:translate(-50%,-50%);width:82vw;max-width:46vh;pointer-events:none;filter:drop-shadow(0 0 6px #ffb64799)}
+.open{position:absolute;left:50%;bottom:max(1.7%,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;justify-content:center;align-items:center;gap:11px;padding:6px 14px;min-height:44px;white-space:nowrap;font-size:clamp(1rem,2.3vh,1.28rem);letter-spacing:.09em;font-weight:600;text-shadow:0 1px 3px #fff}
+.greeting{position:absolute;left:50%;top:85.6%;transform:translate(-50%,-50%);white-space:nowrap;font-weight:400;font-size:clamp(1rem,2.35vh,1.55rem);letter-spacing:.16em;text-shadow:0 0 10px #ffc77b99;pointer-events:none}
+.open{font-size:clamp(.9rem,1.9vh,1.17rem);bottom:3.1%;bottom:max(3.1%,env(safe-area-inset-bottom));color:#ffe3af;gap:9px;text-shadow:0 0 12px #ffbc6799;font-weight:400}
+.open svg{width:2.2em;filter:drop-shadow(0 2px 1px #2e435630);animation:drift 3s ease-in-out infinite}
+.actions{display:flex;align-items:center;justify-content:center;position:absolute;bottom:max(2.7%,env(safe-area-inset-bottom));width:100%;gap:clamp(9px,4vw,30px)}
+.actions button{position:static;transform:none;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:clamp(.9rem,1.9vh,1.17rem);padding:2px 5px;min-height:44px;letter-spacing:.05em;gap:8px;color:#ffe4ae;text-shadow:0 0 10px #fec76788}
+.actions i{width:1px;height:16px;background:#ffdda366}
+#music svg{width:1.55em;filter:drop-shadow(0 0 4px #ffc16988)}
+#music[aria-pressed=true] .play,#music[aria-pressed=false] .pause{display:none}
+.greeting.sung{letter-spacing:.035em;font-size:clamp(1rem,min(4.8vw,2.35vh),1.5rem);text-shadow:0 0 12px #ffbc5f99}
+.sung:after{content:attr(data-text);position:absolute;inset:0;color:#ffd070;clip-path:inset(0 var(--rest) 0 0);text-shadow:0 0 8px #ff9b33}
+@media(max-height:620px){.actions{bottom:1%}.greeting{top:84.5%}}
+@media(max-height:450px){.greeting{display:none}.actions{bottom:0}}
+@keyframes drift{0%,100%{transform:rotate(-9deg)}50%{transform:translateY(-4px) rotate(-4deg)}}
+.veil{display:flex;align-items:center;justify-content:center;background:rgba(5,19,47,.62);backdrop-filter:blur(5px);padding:18px;animation:show .35s both}
+.veil[hidden]{display:none}
+@keyframes show{from{opacity:0}}
+.paper{position:relative;width:min(95%,360px);max-height:100%;overflow:auto;padding:42px 28px 34px;border-radius:4px;background:#fff9e9;color:#25423f;box-shadow:0 12px 50px #04122d66;animation:unfold .5s cubic-bezier(.2,.85,.3,1) both;text-align:center}
+.paper:before{content:"";position:absolute;inset:8px;pointer-events:none;border:1px solid #ccae75;outline:1px solid #ccae7588;outline-offset:3px}
+@keyframes unfold{from{transform:translateY(32px) rotate(-5deg) scale(.9);opacity:0}}
+.close{position:absolute;z-index:5;right:10px;top:10px;width:44px;height:44px;font-size:26px;color:#7b6352}
+h1{font-weight:600;font-size:1.4rem;letter-spacing:.1em;margin:8px 0 20px;color:#a93c35}
+p{font-size:1.1rem;line-height:1.95;margin:14px 0}
+.heart{display:block;margin:20px auto 0;width:32px}
+.portrait{display:none}
+.with-photo{padding:26px 18px 23px;width:min(96%,370px);background:linear-gradient(160deg,#fff7e3,#fffcf2 62%,#fff1d8)}
+.with-photo h1{margin:5px 0 15px;font-size:1.26rem}
+.with-photo .portrait{display:block;position:relative;width:min(58vw,26vh,214px);width:min(58vw,26dvh,214px);aspect-ratio:4/5;margin:0 auto 14px;background:white;box-shadow:0 2px 5px #613b2226,0 8px 16px #72481f1f;padding:6px 6px 12px;transform:rotate(-2deg);animation:keepsake 1.05s .2s both}
+.portrait:before{content:"";position:absolute;z-index:2;width:34%;height:14px;top:-6px;left:33%;background:#c58a4b55;transform:rotate(5deg)}
+.portrait img{display:block;height:100%;width:100%;object-fit:cover;object-position:50% 52%}
+.portrait:after{content:"";position:absolute;inset:4px;border:1px solid #d1a96266;pointer-events:none}
+.with-photo p{margin:5px 0}
+.with-photo .heart{margin:9px auto 0;width:25px}
+.veil:not([hidden]) .heart{animation:seal .7s 4.25s both}
+.veil:not([hidden]) .written{animation:reveal 1.35s var(--start) both;display:inline-block;white-space:nowrap}
+.veil:not([hidden]) h1.written{display:block}
+@keyframes reveal{0%{clip-path:inset(-10px 100% -10px -8px);color:#c8872e}70%{color:#b46e1e}100%{clip-path:inset(-10px -8px -10px -8px)}}
+@keyframes seal{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes keepsake{from{opacity:0;transform:translateY(12px) rotate(2deg) scale(.94)}to{opacity:1;transform:rotate(-2deg)}}
+@media(max-height:630px){.paper.with-photo{padding:18px 12px}.with-photo h1{font-size:1.12rem;margin:7px 0 12px}.with-photo p[lang]{line-height:1.85!important}.with-photo .portrait{width:min(53vw,24vh)}}
+@media(max-width:350px){.paper{padding:36px 13px}p{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <canvas id="tree" role="img" aria-label="一棵由发光粒子组成的圣诞树，金色星光绕着树身缓缓流动。"></canvas>
+  <svg class="title" viewBox="0 0 367 82" role="img" aria-label="Merry Christmas" fill="none" stroke="#ffe6ac" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.15">
+    <path d="M6 36C-4 21 40 1 32 18Q19 53 11 55C22 34 43 5 44 14L35 50Q61 2 60 16C59 25 39 66 59 50L66 42C83 34 72 28 65 43S71 55 82 36L78 51Q87 30 91 35Q89 46 99 36L95 51Q104 30 108 35Q105 47 117 36C104 65 123 47 129 35C116 78 100 78 103 70S124 55 137 43"/>
+    <path d="M189 21C197 4 171 5 155 31S166 65 188 40C214 -1 199 4 192 21L181 52Q205 19 194 46Q191 60 210 35L205 51Q215 29 218 36Q217 48 227 36Q214 67 240 35C244 29 235 33 240 43C246 56 227 55 235 48C239 45 250 44 259 20C232 79 269 35 269 35L262 52Q284 20 273 48Q294 20 284 46C281 58 295 46 299 39C307 28 313 38 305 45C290 62 290 37 309 36L304 48Q305 58 322 35C327 27 317 34 323 44C329 55 311 54 317 49Q325 47 336 40"/>
+    <path d="M244 32Q259 29 268 30M229 29l1 -2M155 66Q213 54 264 64T331 60" stroke-width="1.55"/>
+    <path d="M343 37C324 21 343 17 344 27C358 9 363 25 343 37Z" stroke="#ff9ba0"/>
+  </svg>
+  <div class="greeting">想和你一起过每一个冬天</div>
+  <audio id="track" preload="auto" data-src="star.mp3" playsinline></audio>
+  <div class="actions">
+  <button id="music" aria-label="播放圣诞星" aria-pressed="false">
+    <svg viewBox="0 0 28 28" aria-hidden="true" fill="currentColor">
+      <circle fill="none" stroke="currentColor" cx="14" cy="14" r="12"/>
+      <path class="play" d="M11 8L20 14L11 20Z"/>
+      <path class="pause" d="M10 9h3v10h-3zM15 9h3v10h-3z"/>
+    </svg><span>圣诞星</span>
+  </button>
+  <i aria-hidden="true"></i>
+  <button class="open" aria-haspopup="dialog" aria-controls="letter">
+    <svg viewBox="0 0 52 39" aria-hidden="true" fill="#fff6dc" stroke="#754433" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M3 4Q27 2 49 4L49 35Q26 36 3 35Z"/>
+      <path d="M3 35L24 16Q26 14 29 17L49 35M3 4L24 22Q26 24 29 22L49 4Z"/>
+      <path fill="#d5313b" stroke="#9f282c" d="M26 19C19 11 12 22 26 29C40 20 32 12 26 19Z"/>
+    </svg>
+    有一封给你的信
+  </button>
+  </div>
+  <div class="veil" id="letter" hidden>
+    <article class="paper" role="dialog" aria-modal="true" aria-labelledby="dear">
+      <button class="close" aria-label="收起信件">×</button>
+      <h1 id="dear">给最喜欢的你</h1>
+      <div class="portrait"><img alt="戴着红色蝴蝶结，捧着圣诞甜品的你"></div>
+      <p lang="ja" style="font-family:'Hiragino Mincho ProN','Yu Mincho','Noto Serif JP',serif;font-size:clamp(1rem,4.65vw,1.18rem);line-height:2.25">ずっと、ずっと、<br>これからのクリスマスは、<br>一緒に過ごそう</p>
+      <svg class="heart" viewBox="0 0 40 32" aria-hidden="true"><path d="M20 30C-13 11 6 -7 19 8C32 -9 52 9 20 30" fill="#c1393e"/><path d="M8 12Q9 7 13 8" stroke="#ffd8b5" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+    </article>
+  </div>
+</main>
+<script src="levels.js"></script>
+<script src="song.js"></script>
+<script src="flight.js"></script>
+<script src="sky.js"></script>
+<script src="letters.js"></script>
+<script src="motifs.js"></script>
+<script src="tree.js"></script>
+<script src="snow.js"></script>
+</body>
+</html>
